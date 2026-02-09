@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chocolate Day Celebration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Poppins', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    
+    @keyframes drip {
+      0% { transform: scaleY(0); opacity: 0; }
+      50% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1.2) translateY(10px); opacity: 0; }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 69, 19, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 69, 19, 0.6); }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes slide-up {
+      0% { transform: translateY(50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    .float-delay-1 { animation-delay: 0.5s; }
+    .float-delay-2 { animation-delay: 1s; }
+    .float-delay-3 { animation-delay: 1.5s; }
+    
+    .shimmer-text {
+      background: linear-gradient(90deg, #8B4513 0%, #D2691E 25%, #FFD700 50%, #D2691E 75%, #8B4513 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    .chocolate-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .chocolate-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .drip-effect::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 8px;
+      height: 20px;
+      background: #5D3A1A;
+      border-radius: 0 0 50% 50%;
+      transform-origin: top;
+      animation: drip 2s ease-in-out infinite;
+    }
+    
+    .bounce-in { animation: bounce-in 0.6s ease-out forwards; }
+    .slide-up { animation: slide-up 0.8s ease-out forwards; }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    
+    .chocolate-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .chocolate-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .chocolate-btn:hover::before {
+      left: 100%;
+    }
+    
+    .heart-pop {
+      animation: bounce-in 0.4s ease-out;
+    }
+    
+    @keyframes flip {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(180deg); }
+    }
+    
+    @keyframes flipBack {
+      0% { transform: rotateY(180deg); }
+      100% { transform: rotateY(0deg); }
+    }
+    
+    .chocolate-card-container {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 400px;
+      width: 100%;
+    }
+    
+    .chocolate-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .chocolate-card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    
+    .chocolate-card-front, .chocolate-card-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 400px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 1.5rem;
+    }
+    
+    .chocolate-card-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes chocolateReveal {
+      0% {
+        transform: translateY(-300px) scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: translateY(20px) scale(1.1) rotate(10deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes chocolateSpin {
+      0% { transform: rotateZ(0deg); }
+      100% { transform: rotateZ(360deg); }
+    }
+
+    .chocolate-reveal {
+      animation: chocolateReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      position: fixed;
+      font-size: 120px;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @keyframes labelReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #2D1810 0%, #4A2C2A 50%, #1A0F0A 100%);"><!-- Floating Chocolate Decorations -->
+   <div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute top-10 left-10 text-6xl float-animation">
+     🍫
+    </div>
+    <div class="absolute top-20 right-20 text-5xl float-animation float-delay-1">
+     🍬
+    </div>
+    <div class="absolute bottom-32 left-20 text-4xl float-animation float-delay-2">
+     🧁
+    </div>
+    <div class="absolute top-40 left-1/4 text-3xl float-animation float-delay-3">
+     🍩
+    </div>
+    <div class="absolute top-1/3 right-10 text-4xl float-animation float-delay-2">
+     🍪
+    </div>
+   </div><!-- Hero Section -->
+   <section class="relative min-h-screen flex items-center justify-center px-4 py-20">
+    <div class="text-center z-10 max-w-4xl mx-auto"><!-- Chocolate Bar Icon -->
+     <div class="mb-8 bounce-in">
+      <svg class="w-32 h-32 mx-auto drop-shadow-2xl" viewbox="0 0 100 100"><rect x="10" y="25" width="80" height="50" rx="5" fill="#5D3A1A" /> <rect x="10" y="25" width="80" height="50" rx="5" fill="url(#chocolateGradient)" /> <line x1="30" y1="25" x2="30" y2="75" stroke="#4A2C14" stroke-width="2" /> <line x1="50" y1="25" x2="50" y2="75" stroke="#4A2C14" stroke-width="2" /> <line x1="70" y1="25" x2="70" y2="75" stroke="#4A2C14" stroke-width="2" /> <line x1="10" y1="42" x2="90" y2="42" stroke="#4A2C14" stroke-width="2" /> <line x1="10" y1="58" x2="90" y2="58" stroke="#4A2C14" stroke-width="2" /> <rect x="10" y="25" width="80" height="8" rx="5" fill="#7B5544" opacity="0.5" /> <defs>
+        <lineargradient id="chocolateGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#8B5A2B" />
+         <stop offset="50%" style="stop-color:#6B4423" />
+         <stop offset="100%" style="stop-color:#5D3A1A" />
+        </lineargradient>
+       </defs>
+      </svg>
+     </div>
+     <h1 id="main-title" class="font-display text-5xl md:text-7xl font-bold mb-6 shimmer-text slide-up" style="line-height: 1.2; padding: 10px 0;">Happy Chocolate Day To My Chocolate! 🍫</h1>
+     <p id="subtitle" class="text-xl md:text-2xl mb-10 slide-up stagger-1" style="color: #D4A574;">Celebrate the sweetest day of the year with pure indulgence</p><button id="cta-btn" class="chocolate-btn px-10 py-4 rounded-full font-semibold text-lg slide-up stagger-2 pulse-glow" style="background: linear-gradient(135deg, #8B4513, #D2691E); color: #FFF8DC;"> <span id="cta-text">Explore Chocolates</span> ✨ </button> <!-- Scroll Indicator -->
+     <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-8 h-8" fill="none" stroke="#D4A574" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+     </div>
+    </div>
+   </section><!-- Chocolate Types Section -->
+   <section id="chocolate-types" class="py-20 px-4" style="background: linear-gradient(180deg, transparent 0%, rgba(93, 58, 26, 0.3) 100%);">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="font-display text-4xl md:text-5xl text-center mb-16 font-bold" style="color: #FFD700;">Types of Chocolate 🍫</h2>
+     <div class="grid md:grid-cols-3 gap-8 h-auto"><!-- Dark Chocolate -->
+      <div class="h-auto">
+       <div class="chocolate-card-container" data-chocolate="dark">
+        <div class="chocolate-card-inner"><!-- Front -->
+         <div class="chocolate-card-front drip-effect relative" style="background: linear-gradient(145deg, #2C1810, #1A0F0A); border: 2px solid #5D3A1A;">
+          <div class="text-7xl mb-6">
+           🖤
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color: #D4A574;">Dark Chocolate</h3>
+          <p class="text-sm leading-relaxed" style="color: #A08060;">Rich, intense, and packed with antioxidants. The sophisticated choice for true chocolate lovers.</p>
+          <div class="mt-6 flex justify-center gap-1"><span class="w-3 h-3 rounded-full" style="background: #2C1810;"></span> <span class="w-3 h-3 rounded-full" style="background: #3D2418;"></span> <span class="w-3 h-3 rounded-full" style="background: #4A2C1C;"></span>
+          </div>
+          <p class="text-xs mt-6" style="color: #8B7355;">Click to reveal</p>
+         </div><!-- Back -->
+         <div class="chocolate-card-back" style="background: linear-gradient(145deg, #2C1810, #1A0F0A); border: 2px solid #5D3A1A;">
+          <p class="font-display text-lg font-bold mb-4" style="color: #FFD700;">✨ Sweet Secret ✨</p>
+          <p class="text-base leading-relaxed mb-6" style="color: #D4A574;">Main Chocolates Zyada Khata Nhi Hu Par Hn Agar Tum Khilaogi Toh Zaroor Kha Lunga ! 🌟</p><button class="reveal-btn px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105" style="background: #FFD700; color: #2C1810; border: none; cursor: pointer;"> Reveal Chocolate 🎁 </button>
+         </div>
+        </div>
+       </div>
+      </div><!-- Milk Chocolate -->
+      <div class="h-auto">
+       <div class="chocolate-card-container" data-chocolate="milk">
+        <div class="chocolate-card-inner"><!-- Front -->
+         <div class="chocolate-card-front drip-effect relative" style="background: linear-gradient(145deg, #6B4423, #5D3A1A); border: 2px solid #8B5A2B;">
+          <div class="text-7xl mb-6">
+           🤎
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color: #FFE4B5;">Milk Chocolate</h3>
+          <p class="text-sm leading-relaxed" style="color: #D4C4A8;">Creamy, smooth, and perfectly balanced. The classic favorite loved by millions worldwide.</p>
+          <div class="mt-6 flex justify-center gap-1"><span class="w-3 h-3 rounded-full" style="background: #6B4423;"></span> <span class="w-3 h-3 rounded-full" style="background: #8B5A2B;"></span> <span class="w-3 h-3 rounded-full" style="background: #A0522D;"></span>
+          </div>
+          <p class="text-xs mt-6" style="color: #8B7355;">Click to reveal</p>
+         </div><!-- Back -->
+         <div class="chocolate-card-back" style="background: linear-gradient(145deg, #6B4423, #5D3A1A); border: 2px solid #8B5A2B;">
+          <p class="font-display text-lg font-bold mb-4" style="color: #FFD700;">✨ Sweet Secret ✨</p>
+          <p class="text-base leading-relaxed mb-6" style="color: #FFE4B5;">Lo Meri Taraf Se Dher Saari Chocolates Kha Lena Saari Chhodna Nhi Bilkul Bhi. Waise Woh Wali Chocolate Yaad H Jo Batayi Thi Maine Khaogi ! 💫</p><button class="reveal-btn px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105" style="background: #FFD700; color: #6B4423; border: none; cursor: pointer;"> Reveal Chocolate 🎁 </button>
+         </div>
+        </div>
+       </div>
+      </div><!-- White Chocolate -->
+      <div class="h-auto">
+       <div class="chocolate-card-container" data-chocolate="white">
+        <div class="chocolate-card-inner"><!-- Front -->
+         <div class="chocolate-card-front drip-effect relative" style="background: linear-gradient(145deg, #FFF8DC, #F5DEB3); border: 2px solid #DEB887;">
+          <div class="text-7xl mb-6">
+           🤍
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-4" style="color: #5D3A1A;">White Chocolate</h3>
+          <p class="text-sm leading-relaxed" style="color: #6B4423;">Sweet, buttery, and delightfully smooth. Made with cocoa butter for a unique creamy taste.</p>
+          <div class="mt-6 flex justify-center gap-1"><span class="w-3 h-3 rounded-full" style="background: #FFF8DC;"></span> <span class="w-3 h-3 rounded-full" style="background: #F5DEB3;"></span> <span class="w-3 h-3 rounded-full" style="background: #DEB887;"></span>
+          </div>
+          <p class="text-xs mt-6" style="color: #8B7355;">Click to reveal</p>
+         </div><!-- Back -->
+         <div class="chocolate-card-back" style="background: linear-gradient(145deg, #FFF8DC, #F5DEB3); border: 2px solid #DEB887;">
+          <p class="font-display text-lg font-bold mb-4" style="color: #5D3A1A;">✨ Sweet Secret ✨</p>
+          <p class="text-base leading-relaxed mb-6" style="color: #6B4423;">Dekho Mujhe Samajh Nhi Aa Rha Ki Kya Message Likhu Lekin Tum Samajh Jana Ki Main Kya Kehna Chahta Hu ! 🍫</p><button class="reveal-btn px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105" style="background: #5D3A1A; color: #FFD700; border: none; cursor: pointer;"> Reveal Chocolate 🎁 </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Love Counter Section -->
+   <section class="py-20 px-4" style="background: radial-gradient(ellipse at center, rgba(139, 69, 19, 0.3) 0%, transparent 70%);">
+    <div class="max-w-2xl mx-auto text-center">
+     <h2 class="font-display text-4xl md:text-5xl mb-8 font-bold" style="color: #FFD700;">Share the Love! 💝</h2>
+     <p class="mb-10 text-lg" style="color: #D4A574;">Click the heart to spread chocolate love!</p>
+     <div class="flex flex-col items-center gap-6"><button id="love-btn" class="group relative w-32 h-32 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110" style="background: linear-gradient(135deg, #8B0000, #DC143C);"> <span class="text-6xl group-hover:scale-125 transition-transform" id="heart-icon">❤️</span> </button>
+      <div class="flex items-center gap-4"><span class="text-5xl font-bold font-display" style="color: #FFD700;" id="love-count">0</span> <span class="text-xl" style="color: #D4A574;">chocolate lovers!</span>
+      </div><!-- Floating Hearts Container -->
+      <div id="floating-hearts" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+     </div>
+    </div>
+   </section><!-- Chocolate Quote Section -->
+   <section class="py-20 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+     <div class="rounded-3xl p-10 relative" style="background: linear-gradient(135deg, rgba(93, 58, 26, 0.5), rgba(45, 24, 16, 0.8)); border: 2px solid #8B5A2B;">
+      <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-5xl">
+       💬
+      </div>
+      <blockquote class="font-display text-2xl md:text-3xl italic mb-6" style="color: #FFE4B5;" id="quote-text">
+       "All you need is love. But a little chocolate now and then doesn't hurt."
+      </blockquote>
+      <div class="flex flex-col items-center gap-4"><cite class="text-lg" style="color: #D4A574;" id="quote-author">— Charles M. Schulz</cite> <button id="new-quote-btn" class="px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105" style="background: #5D3A1A; color: #FFD700; border: 1px solid #8B5A2B;"> New Quote 🔄 </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-10 px-4 text-center" style="background: #1A0F0A;">
+    <p class="text-lg mb-4" style="color: #8B5A2B;">Made with 🍫 &amp; ❤️</p>
+    <p class="text-sm" style="color: #5D3A1A;">Happy Chocolate Day 2026!</p>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: "Happy Chocolates Day To My Chocolate! 🍫",
+      subtitle: "Celebrate the sweetest day of the year with pure indulgence",
+      cta_text: "Explore Chocolates",
+      background_color: "#2D1810",
+      surface_color: "#5D3A1A",
+      text_color: "#D4A574",
+      primary_action_color: "#D2691E",
+      secondary_action_color: "#FFD700"
+    };
+
+    // Application state
+    let loveCount = 0;
+    
+    const quotes = [
+      { text: "All you need is love. But a little chocolate now and then doesn't hurt.", author: "Charles M. Schulz" },
+      { text: "Chocolate is nature's way of making up for Mondays.", author: "Unknown" },
+      { text: "Life is like a box of chocolates, you never know what you're gonna get.", author: "Forrest Gump" },
+      { text: "There is nothing better than a friend, unless it is a friend with chocolate.", author: "Linda Grayson" },
+      { text: "Chocolate is happiness that you can eat.", author: "Ursula Kohaupt" },
+      { text: "Anything is good if it's made of chocolate.", author: "Jo Brand" },
+      { text: "Strength is the capacity to break a chocolate bar into four pieces and then eat just one.", author: "Judith Viorst" },
+      { text: "Money can't buy happiness, but it can buy chocolate, which is pretty much the same thing.", author: "Unknown" }
+    ];
+
+    // Love button functionality
+    function initLoveButton() {
+      const loveBtn = document.getElementById('love-btn');
+      const loveCountEl = document.getElementById('love-count');
+      const heartIcon = document.getElementById('heart-icon');
+      const floatingHearts = document.getElementById('floating-hearts');
+
+      loveBtn.addEventListener('click', () => {
+        loveCount++;
+        loveCountEl.textContent = loveCount;
+        
+        // Animate heart
+        heartIcon.classList.add('heart-pop');
+        setTimeout(() => heartIcon.classList.remove('heart-pop'), 400);
+
+        // Create floating heart
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => createFloatingHeart(floatingHearts), i * 100);
+        }
+      });
+    }
+
+    function createFloatingHeart(container) {
+      const heart = document.createElement('div');
+      heart.innerHTML = ['❤️', '💝', '💖', '🍫', '🤎'][Math.floor(Math.random() * 5)];
+      heart.style.cssText = `
+        position: fixed;
+        left: ${Math.random() * 100}%;
+        bottom: -50px;
+        font-size: ${20 + Math.random() * 30}px;
+        animation: floatUp 3s ease-out forwards;
+        pointer-events: none;
+      `;
+      
+      container.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 3000);
+    }
+
+    // Add float up animation dynamically
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = `
+      @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // Quote functionality
+    function initQuotes() {
+      const quoteText = document.getElementById('quote-text');
+      const quoteAuthor = document.getElementById('quote-author');
+      const newQuoteBtn = document.getElementById('new-quote-btn');
+
+      newQuoteBtn.addEventListener('click', () => {
+        const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+        quoteText.style.opacity = '0';
+        quoteAuthor.style.opacity = '0';
+        
+        setTimeout(() => {
+          quoteText.textContent = `"${randomQuote.text}"`;
+          quoteAuthor.textContent = `— ${randomQuote.author}`;
+          quoteText.style.opacity = '1';
+          quoteAuthor.style.opacity = '1';
+        }, 300);
+      });
+    }
+
+    // Smooth scroll for CTA button
+    function initSmoothScroll() {
+      const ctaBtn = document.getElementById('cta-btn');
+      ctaBtn.addEventListener('click', () => {
+        document.getElementById('chocolate-types').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Config change handler
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      const ctaText = document.getElementById('cta-text');
+      
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      if (ctaText) ctaText.textContent = config.cta_text || defaultConfig.cta_text;
+    }
+
+    // Capabilities mapping
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Edit panel values mapping
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ["cta_text", config.cta_text || defaultConfig.cta_text]
+      ]);
+    }
+
+    // Initialize everything
+    function init() {
+      initLoveButton();
+      initQuotes();
+      initSmoothScroll();
+      initChocolateCards();
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+    }
+
+    // Chocolate card flip functionality
+    function initChocolateCards() {
+      const cardContainers = document.querySelectorAll('.chocolate-card-container');
+      
+      cardContainers.forEach(container => {
+        container.addEventListener('click', function(e) {
+          // Check if reveal button was clicked
+          if (e.target.classList.contains('reveal-btn')) {
+            e.stopPropagation();
+            revealChocolate(e.target);
+            return;
+          }
+          
+          const inner = this.querySelector('.chocolate-card-inner');
+          inner.classList.toggle('flipped');
+        });
+      });
+    }
+
+    function revealChocolate(button) {
+      // Sequence of chocolate brands with packaging designs
+      const chocolateBrands = [
+        { 
+          name: 'Cadbury\nDairy Milk Silk',
+          createPackaging: () => createDairyMilkPackaging()
+        },
+        { 
+          name: 'KitKat',
+          createPackaging: () => createKitKatPackaging()
+        },
+        { 
+          name: 'Ferrero\nRocher',
+          createPackaging: () => createFerroroRocherPackaging()
+        }
+      ];
+      
+      // Create multiple chocolates falling from button with brand packaging
+      const rect = button.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height / 2;
+      
+      chocolateBrands.forEach((brand, index) => {
+        setTimeout(() => {
+          const container = document.createElement('div');
+          container.style.cssText = `
+            position: fixed;
+            left: ${startX}px;
+            top: ${startY}px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            pointer-events: none;
+            z-index: 1000;
+          `;
+          
+          // Packaging
+          const packaging = brand.createPackaging();
+          packaging.style.cssText += `animation: chocolateReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;`;
+          
+          // Brand name label
+          const label = document.createElement('div');
+          label.innerHTML = brand.name;
+          label.style.cssText = `
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #FFD700;
+            text-align: center;
+            white-space: pre;
+            opacity: 0;
+            animation: labelReveal 0.8s ease-out forwards;
+            animation-delay: 0.2s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+          `;
+          
+          container.appendChild(packaging);
+          container.appendChild(label);
+          document.body.appendChild(container);
+          
+          // Remove after animation
+          setTimeout(() => container.remove(), 1200);
+        }, index * 600);
+      });
+
+      // Add some visual feedback to button
+      button.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        button.style.transform = '';
+      }, 100);
+    }
+
+    function createDairyMilkPackaging() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 140');
+      svg.setAttribute('width', '100');
+      svg.setAttribute('height', '140');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="milkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#9B3FA0;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#7B1F7E;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- Main wrapper -->
+        <rect x="8" y="15" width="84" height="110" rx="8" fill="url(#milkGradient)" stroke="#5D1F60" stroke-width="2"/>
+        <!-- Gold stripe at top -->
+        <rect x="8" y="15" width="84" height="8" rx="8" fill="#D4AF37"/>
+        <!-- Cadbury script -->
+        <text x="50" y="35" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#FFD700" text-anchor="middle" font-style="italic">CADBURY</text>
+        <!-- Dairy Milk large -->
+        <text x="50" y="60" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DAIRY MILK</text>
+        <!-- Silk accent -->
+        <text x="50" y="75" font-family="Georgia, serif" font-size="11" fill="#D4AF37" text-anchor="middle" letter-spacing="2">SILK</text>
+        <!-- Decorative line -->
+        <line x1="15" y1="82" x2="85" y2="82" stroke="#D4AF37" stroke-width="1.5"/>
+        <!-- Chocolate bar visual -->
+        <rect x="20" y="88" width="60" height="28" rx="2" fill="#6B4423" stroke="#8B5A2B" stroke-width="1"/>
+        <!-- Chocolate squares grid -->
+        <rect x="24" y="92" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="33" y="92" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="42" y="92" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="51" y="92" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="60" y="92" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="24" y="102" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="33" y="102" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="42" y="102" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="51" y="102" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+        <rect x="60" y="102" width="6" height="6" fill="#5D3A1A" stroke="#3D2418" stroke-width="0.5"/>
+      `;
+      return svg;
+    }
+
+    function createKitKatPackaging() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 140');
+      svg.setAttribute('width', '100');
+      svg.setAttribute('height', '140');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="kitkatGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#E63946;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#A4161A;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- Main red package -->
+        <rect x="8" y="15" width="84" height="110" rx="6" fill="url(#kitkatGradient)" stroke="#5D0A0F" stroke-width="2"/>
+        <!-- White band top section -->
+        <rect x="8" y="15" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#DC143C" stroke-width="1"/>
+        <!-- KIT KAT Text in bold -->
+        <text x="50" y="38" font-family="Arial, sans-serif" font-size="18" font-weight="900" fill="#E63946" text-anchor="middle">KIT KAT</text>
+        <!-- Wafer stick visuals -->
+        <rect x="18" y="52" width="15" height="50" rx="2" fill="#8B5A2B" stroke="#5D3A1A" stroke-width="1"/>
+        <rect x="20" y="54" width="11" height="8" fill="#6B4423"/>
+        <rect x="20" y="66" width="11" height="8" fill="#6B4423"/>
+        <rect x="20" y="78" width="11" height="8" fill="#6B4423"/>
+        <rect x="20" y="90" width="11" height="8" fill="#6B4423"/>
+        <!-- Second stick -->
+        <rect x="37" y="52" width="15" height="50" rx="2" fill="#8B5A2B" stroke="#5D3A1A" stroke-width="1"/>
+        <rect x="39" y="54" width="11" height="8" fill="#6B4423"/>
+        <rect x="39" y="66" width="11" height="8" fill="#6B4423"/>
+        <rect x="39" y="78" width="11" height="8" fill="#6B4423"/>
+        <rect x="39" y="90" width="11" height="8" fill="#6B4423"/>
+        <!-- Third stick -->
+        <rect x="56" y="52" width="15" height="50" rx="2" fill="#8B5A2B" stroke="#5D3A1A" stroke-width="1"/>
+        <rect x="58" y="54" width="11" height="8" fill="#6B4423"/>
+        <rect x="58" y="66" width="11" height="8" fill="#6B4423"/>
+        <rect x="58" y="78" width="11" height="8" fill="#6B4423"/>
+        <rect x="58" y="90" width="11" height="8" fill="#6B4423"/>
+        <!-- Fourth stick -->
+        <rect x="75" y="52" width="15" height="50" rx="2" fill="#8B5A2B" stroke="#5D3A1A" stroke-width="1"/>
+        <rect x="77" y="54" width="11" height="8" fill="#6B4423"/>
+        <rect x="77" y="66" width="11" height="8" fill="#6B4423"/>
+        <rect x="77" y="78" width="11" height="8" fill="#6B4423"/>
+        <rect x="77" y="90" width="11" height="8" fill="#6B4423"/>
+        <!-- Break line -->
+        <line x1="15" y1="106" x2="85" y2="106" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3,2"/>
+      `;
+      return svg;
+    }
+
+    function createFerroroRocherPackaging() {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 100 140');
+      svg.setAttribute('width', '100');
+      svg.setAttribute('height', '140');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFE66D;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#DAA520;stop-opacity:1" />
+          </linearGradient>
+          <radialGradient id="sphereGradient" cx="40%" cy="40%">
+            <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8B7500;stop-opacity:1" />
+          </radialGradient>
+        </defs>
+        <!-- Main gold wrapper -->
+        <rect x="8" y="15" width="84" height="110" rx="8" fill="url(#goldGradient)" stroke="#B8860B" stroke-width="2"/>
+        <!-- Brown accent band top -->
+        <rect x="8" y="15" width="84" height="10" fill="#8B6914" opacity="0.8"/>
+        <!-- Brown accent band bottom -->
+        <rect x="8" y="105" width="84" height="10" fill="#8B6914" opacity="0.8"/>
+        <!-- Decorative waffle texture -->
+        <rect x="15" y="40" width="70" height="5" fill="#B8860B" opacity="0.4"/>
+        <rect x="15" y="55" width="70" height="5" fill="#B8860B" opacity="0.4"/>
+        <rect x="15" y="70" width="70" height="5" fill="#B8860B" opacity="0.4"/>
+        <rect x="15" y="85" width="70" height="5" fill="#B8860B" opacity="0.4"/>
+        <!-- Ferrero text -->
+        <text x="50" y="35" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#8B0000" text-anchor="middle">FERRERO</text>
+        <!-- Rocher text -->
+        <text x="50" y="50" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#8B0000" text-anchor="middle">ROCHER</text>
+        <!-- Golden sphere/truffle in center -->
+        <circle cx="50" cy="68" r="12" fill="url(#sphereGradient)" stroke="#5D4E37" stroke-width="1"/>
+        <!-- Highlight on sphere -->
+        <circle cx="46" cy="64" r="4" fill="#FFFACD" opacity="0.6"/>
+        <!-- Bottom detail text -->
+        <text x="50" y="105" font-family="Arial, sans-serif" font-size="8" fill="#8B0000" text-anchor="middle" font-weight="bold">Fine Chocolate</text>
+      `;
+      return svg;
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb1782287b05649',t:'MTc3MDYyMDIxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
